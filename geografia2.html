@@ -465,6 +465,9 @@
   .lin-resumo{background:#FFF3E0;border:3px solid #FB8C00;border-radius:16px;padding:10px 14px;
     font-size:1.1rem;font-weight:bold;color:#E65100;line-height:1.45;}
   .lin-resumo .tit-r{display:block;color:#FB8C00;font-size:.85rem;margin-bottom:2px;}
+  #figs-rod.g3{grid-template-columns:repeat(3,1fr);}
+  #figs-rod.g3 .fig-op svg{max-height:90px;}
+  .y5{background:#43A047;} .y6{background:#0288D1;} .y7{background:#F4511E;}
   .y1{background:#FB8C00;} .y2{background:#26A69A;} .y3{background:#7E57C2;} .y4{background:#EC407A;}
   .itens{grid-template-columns:repeat(auto-fit,minmax(130px,1fr));}
   .item .emo svg{width:56px;height:56px;display:inline-block;}
@@ -486,6 +489,9 @@
   <button class="menu-btn y2" onclick="abrirJogo2()"><span class="emo">🧱</span><span><span class="pag">CA PÁG. 3</span>BRINCANDO SOZINHA</span><span class="done" id="d2"></span></button>
   <button class="menu-btn y3" onclick="abrirJogo3()"><span class="emo">🙈</span><span><span class="pag">CA PÁG. 3</span>A BRINCADEIRA DA TURMA</span><span class="done" id="d3"></span></button>
   <button class="menu-btn y4" onclick="abrirJogo4()"><span class="emo">⭕</span><span><span class="pag">CA PÁG. 4</span>JOGO DA VELHA</span><span class="done" id="d4"></span></button>
+  <button class="menu-btn y5" onclick="abrirJogo5()"><span class="emo">🪁</span><span><span class="pag">CA PÁG. 5</span>DE QUE SÃO FEITOS OS BRINQUEDOS?</span><span class="done" id="d5"></span></button>
+  <button class="menu-btn y6" onclick="abrirJogo6()"><span class="emo">♻️</span><span><span class="pag">CA PÁG. 6</span>BRINQUEDOS DO PASSADO</span><span class="done" id="d6"></span></button>
+  <button class="menu-btn y7" onclick="abrirJogo7()"><span class="emo">🛝</span><span><span class="pag">CA PÁG. 7</span>BRINCADEIRAS DE ONTEM E DE HOJE</span><span class="done" id="d7"></span></button>
   </div>
 </div>
 
@@ -603,7 +609,7 @@ function liberaProx(){
   b.textContent=(rI<JG.rodadas.length-1)?'CONTINUAR ➜':'PRONTO ➜';
   b.classList.add('mostrar');}
 function montarRod(){
-  const r=JG.rodadas[rI];selCor=null;
+  const r=JG.rodadas[rI];selCor=null;document.getElementById('figs-rod').classList.remove('g3');if(r.antes)r.antes();
   estrelas(document.getElementById('prog-rod'),rI,JG.rodadas.length);
   limparRod();
   document.getElementById('perg-rod').innerHTML=
@@ -678,7 +684,7 @@ function respUnica(el,o,cls){
   }else{
     el.classList.add('errada');
     const cx=el.querySelector('.cx');if(cx)cx.textContent='✖';
-    tocarSom(false);fbRod('tente','TENTE DE NOVO 😊');falar('Quase! Pense de novo.');
+    tocarSom(false);fbRod('tente','TENTE DE NOVO 😊');falar(JG.rodadas[rI].dicaErro||'Quase! Pense de novo.');
     setTimeout(()=>{el.classList.remove('errada');const c=el.querySelector('.cx');if(c)c.textContent='';},900);}}
 function clicaItem(el,o){
   const r=JG.rodadas[rI],m=MAR[rI];
@@ -932,6 +938,72 @@ function abrirJogo4(){
     ops:[{e:'⚫',n:'DAMA'},{e:'🁫',n:'DOMINÓ'},{e:'🃏',n:'JOGO DA MEMÓRIA'},{e:'✊',n:'PEDRA, PAPEL E TESOURA'},
          {e:'🥢',n:'PEGA-VARETA'},{e:'♟️',n:'XADREZ'},{e:'🏓',n:'PINGUE-PONGUE'},{e:'👏',n:'ADOLETA'}],
     res:'JOGO EM DUPLA'}]);}
+
+/* ===== CA págs. 5, 6 e 7: de que são feitos os brinquedos / brinquedos do passado ===== */
+const SG={
+ carro:'<svg viewBox="0 0 80 56"><path d="M8 38 Q8 18 30 14 Q46 10 58 18 Q72 22 72 38Z" fill="#C8A165" stroke="#8D6E63" stroke-width="2"/><path d="M28 20 Q36 16 44 20 L44 30 L28 30Z" fill="#8D6E63"/><circle cx="22" cy="42" r="9" fill="#5D4037"/><circle cx="58" cy="42" r="9" fill="#5D4037"/></svg>',
+ piao:'<svg viewBox="0 0 60 70"><path d="M8 22 Q30 6 52 22 Q48 40 30 62 Q12 40 8 22Z" fill="#C8A165" stroke="#8D6E63" stroke-width="2"/><path d="M12 28 Q30 36 48 28" stroke="#C62828" stroke-width="3" fill="none"/><rect x="26" y="4" width="8" height="10" rx="3" fill="#8D6E63"/><path d="M30 62 L30 68" stroke="#555" stroke-width="3"/></svg>',
+ lata:'<svg viewBox="0 0 90 50"><rect x="4" y="14" width="20" height="26" rx="3" fill="#B0BEC5" stroke="#607D8B" stroke-width="2"/><rect x="66" y="10" width="20" height="26" rx="3" fill="#B0BEC5" stroke="#607D8B" stroke-width="2"/><path d="M24 27 Q45 50 66 23" stroke="#6D4C41" stroke-width="2" fill="none"/></svg>',
+ boliche:'<svg viewBox="0 0 90 60"><g fill="#81D4FA" stroke="#0277BD" stroke-width="2">'+[8,30,52,74].map(x=>'<path d="M'+(x-6)+' 50 L'+(x-6)+' 22 Q'+x+' 14 '+(x+6)+' 22 L'+(x+6)+' 50Z"/><rect x="'+(x-3)+'" y="8" width="6" height="8"/>').join('')+'</g><ellipse cx="30" cy="56" rx="14" ry="3" fill="none" stroke="#E53935" stroke-width="2"/><ellipse cx="58" cy="56" rx="14" ry="3" fill="none" stroke="#43A047" stroke-width="2"/></svg>',
+ varetas:'<svg viewBox="0 0 70 70"><path d="M22 66 L22 24 Q35 14 48 24 L48 66Z" fill="#A5D6A7" stroke="#2E7D32" stroke-width="2"/><rect x="30" y="6" width="10" height="10" fill="#E53935"/>'+[[10,30,60,40],[8,46,62,38],[14,56,58,24],[6,38,64,52],[18,20,52,60]].map(l=>'<line x1="'+l[0]+'" y1="'+l[1]+'" x2="'+l[2]+'" y2="'+l[3]+'" stroke="#FB8C00" stroke-width="2"/>').join('')+'</svg>',
+ boneco:'<svg viewBox="0 0 60 80"><rect x="18" y="8" width="24" height="20" rx="3" fill="#D7B48A" stroke="#8D6E63" stroke-width="2"/><circle cx="25" cy="17" r="2.5"/><circle cx="35" cy="17" r="2.5"/><path d="M18 8 L12 2 M24 8 L22 0 M36 8 L38 0 M42 8 L48 2" stroke="#795548" stroke-width="2"/><rect x="16" y="30" width="28" height="28" fill="#424242"/><rect x="22" y="40" width="16" height="6" fill="#fff"/><path d="M16 34 L4 46 M44 34 L56 46" stroke="#C8A165" stroke-width="4"/><path d="M24 58 L22 78 M36 58 L38 78" stroke="#C8A165" stroke-width="4"/></svg>',
+ gangorra:'<svg viewBox="0 0 120 70"><path d="M60 40 L46 66 L74 66Z" fill="#8D6E63"/><rect x="6" y="34" width="108" height="8" rx="3" fill="#C8A165" transform="rotate(-10 60 40)"/><circle cx="18" cy="30" r="7" fill="#FFCC80"/><circle cx="102" cy="14" r="7" fill="#FFCC80"/></svg>',
+ pulasela:'<svg viewBox="0 0 120 80"><circle cx="40" cy="44" r="7" fill="#FFCC80"/><path d="M40 52 Q55 52 66 60 L66 76 M44 56 L44 76" stroke="#1E88E5" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="70" cy="12" r="7" fill="#FFCC80"/><path d="M70 20 L66 38 M66 38 L48 30 M66 38 L82 44 M70 24 L54 40 M70 24 L82 34" stroke="#E53935" stroke-width="5" stroke-linecap="round"/></svg>'};
+function ico(k){return '<span style="display:inline-block;width:70px">'+SG[k]+'</span>';}
+const MAT5=[{t:'1 — PLÁSTICO'},{t:'2 — MADEIRA'},{t:'3 — PAPEL'},{t:'4 — COURO'}];
+const MASSARU=[[ico('carro'),'CARRINHO',[2],'O carrinho é feito de madeira. Escreva o número dois.'],
+ ['🛩️','AVIÃO',[1,2],'Esse avião pode ser de plástico ou de madeira. Olhe o do livro e escreva o número.'],
+ ['🪁','PIPA',[3],'A pipa é feita de papel. Escreva o número três.'],
+ ['⚽','BOLA',[4],'A bola de futebol é feita de couro. Escreva o número quatro.'],
+ [ico('piao'),'PIÃO',[2],'O pião é feito de madeira. Escreva o número dois.'],
+ ['🪣','BALDE',[1],'O balde de praia é feito de plástico. Escreva o número um.']];
+function abrirJogo5(){
+  abrirRodadas(5,'CA PÁG. 5 — Nº 1 E 2',MASSARU.map((b,k)=>({tit:'Nº1',tipo:'quadros',
+    ilustra:'<div style="text-align:center"><div style="font-size:5rem;line-height:1.1">'+b[0].replace('width:70px','width:130px')+'</div><b style="font-size:1.4rem">'+b[1]+'</b></div>',
+    perg:'DE QUE É FEITO ESTE BRINQUEDO DE MASSARU?',fala:'Veja o brinquedo de Massaru: '+b[1].toLowerCase()+'. De que ele é feito?',
+    exp:b[3],dicaErro:'Quase! Pense: ele é duro como pau, leve como folha, ou liso como garrafa?',
+    ops:MAT5.map((m,i)=>({t:m.t,ok:b[2].indexOf(i+1)>=0})),res:b[1]+' →'})).concat([
+   {tit:'Nº2',tipo:'figs',antes:function(){document.getElementById('figs-rod').classList.add('g3');},
+    perg:'QUAL BRINQUEDO FUNCIONA COM <b>ENERGIA ELÉTRICA</b>? ⚡',
+    fala:'Massaru tem alguns brinquedos que funcionam com energia elétrica, bateria e pilhas. Qual destes funciona ligado na tomada, com energia elétrica?',
+    exp:'Isso mesmo! O videogame precisa de energia elétrica para funcionar.',dicaErro:'Quase! Qual deles precisa ser ligado na tomada?',
+    figs:[{e:'🛹',rot:'SKATE',ok:false},{svg:SG.carro,rot:'CARRINHO',ok:false},{e:'🚲',rot:'BICICLETA',ok:false},{e:'🎮',rot:'VIDEOGAME',ok:true},{e:'⚾',rot:'BOLA',ok:false}],
+    res:'MARQUE X',resp:'VIDEOGAME'}]));}
+function abrirJogo6(){
+  abrirRodadas(6,'CA PÁG. 6 — Nº 1 E 2',[
+   {tit:'Nº1',tipo:'marcar',perg:'TOQUE NOS BRINQUEDOS <b>ANTIGOS</b> (DO TEMPO DOS AVÓS).<br>NO LIVRO, VOCÊ VAI <b>CIRCULAR</b>.',
+    fala:'Observe os brinquedos e toque nos que são antigos, do tempo dos avós. São três. No livro, você vai circular.',
+    ops:[{e:'🪀',n:'IOIÔ',ok:true},{e:ico('lata'),n:'TELEFONE SEM FIO',ok:true},{e:'🎮',n:'VIDEOGAME',ok:false},{e:'🪢',n:'CORDA',ok:true}],
+    res:'CIRCULE',resp:'IOIÔ • TELEFONE SEM FIO • CORDA'},
+   {tit:'Nº2',tipo:'livre',n:1,semResumo:true,ilustra:'<div style="font-size:3.4rem;text-align:center">👴 '+ico('boneco').replace('width:70px','width:80px')+' ♻️</div>',
+    perg:'O AVÔ DE ANITA CONTOU QUE, NO PASSADO, AS CRIANÇAS FAZIAM SEUS BRINQUEDOS COM <b>SUCATA</b>.',
+    fala:'O avô de Anita contou que, no passado, as crianças construíam muitos brinquedos usando sucata. Sucata é aquilo que ia para o lixo: garrafa, caixa, lata, palito. Dá para reaproveitar e virar brinquedo!',
+    ops:[{e:'♻️',n:'ENTENDI!'}]},
+   {tit:'Nº2 A)',tipo:'marcar',perg:'TOQUE NOS BRINQUEDOS <b>FEITOS DE SUCATA</b>.<br>NO LIVRO, MARQUE COM UM “X”.',
+    fala:'Toque nos brinquedos feitos de sucata. São três. Procure garrafas, palitos e caixas.',
+    ops:[{e:'🪆',n:'BONECA',ok:false},{e:'🏎️',n:'CARRINHO',ok:false},{e:ico('boliche'),n:'BOLICHE DE GARRAFAS',ok:true},
+         {e:ico('varetas'),n:'GARRAFA COM PALITOS',ok:true},{e:'🤖',n:'ROBÔ',ok:false},{e:ico('boneco'),n:'BONECO DE CAIXA',ok:true}],
+    res:'MARQUE X',resp:'BOLICHE DE GARRAFAS • GARRAFA COM PALITOS • BONECO DE CAIXA'},
+   {tit:'Nº2 B)',tipo:'marcar',perg:'DE QUE SÃO FEITOS OS BRINQUEDOS DE SUCATA? TOQUE NOS MATERIAIS.<br>NO LIVRO, <b>PINTE</b>.',
+    fala:'De que são feitos os brinquedos de sucata que você marcou? As garrafas são de plástico. Os palitos são de madeira. O boneco é de caixa de papelão, que é papel. Toque nos três materiais.',
+    ops:[{e:'📄',n:'PAPEL',ok:true},{e:'🥫',n:'METAL',ok:false},{e:'🧴',n:'PLÁSTICO',ok:true},{e:'🪵',n:'MADEIRA',ok:true}],
+    res:'PINTE',resp:'PAPEL • PLÁSTICO • MADEIRA'}]);}
+function abrirJogo7(){
+  abrirRodadas(7,'CA PÁG. 7 — Nº 3 E 4',[
+   {tit:'Nº3',tipo:'livre',n:6,min:1,perg:'ESTES BRINQUEDOS E BRINCADEIRAS SÃO ANTIGOS, MAS DIVERTEM AS CRIANÇAS DE HOJE!<br>TOQUE NOS QUE <b>VOCÊ TAMBÉM BRINCA</b>.',
+    fala:'Estes brinquedos e brincadeiras são antigos, mas divertem muitas crianças de hoje. Toque naqueles de que você também brinca. Pode marcar quantos quiser.',
+    ops:[{e:'⭕',n:'BAMBOLÊ'},{e:'🔮',n:'BOLINHAS DE GUDE'},{e:'🧑‍🤝‍🧑',n:'RODA'},{e:'🛴',n:'PATINETE'},{e:'🏃‍♀️',n:'PEGA-PEGA'},{e:'🪢',n:'CORDA'}],res:'ASSINALE X'},
+   {tit:'Nº4',tipo:'livre',n:1,semResumo:true,
+    ilustra:'<div style="display:flex;gap:14px;justify-content:center;text-align:center;font-weight:bold"><div style="width:150px">'+SG.pulasela+'PULA-SELA<br><small>FOTO DE 1915</small></div><div style="width:150px">'+SG.gangorra+'GANGORRA<br><small>FOTO DE 1934</small></div></div>',
+    perg:'MARINA ENCONTROU FOTOS ANTIGAS DE BRINCADEIRAS NA CASA DA AVÓ.',
+    fala:'Marina encontrou fotos antigas de algumas brincadeiras na casa da avó: pula-sela, uma foto de mil novecentos e quinze, e gangorra, uma foto de mil novecentos e trinta e quatro. Na pula-sela, uma criança pula por cima da outra. Na gangorra, uma sobe enquanto a outra desce.',
+    ops:[{e:'👀',n:'JÁ OLHEI!'}]},
+   {tit:'Nº4 A)',tipo:'livre',n:1,perg:'VOCÊ BRINCA DESSAS BRINCADEIRAS?',fala:'Você brinca de pula-sela ou de gangorra?',
+    ops:[{e:'👍',n:'SIM'},{e:'👎',n:'NÃO'}]},
+   {tit:'Nº4 B)',tipo:'quadros',ilustra:'<div style="display:flex;gap:14px;justify-content:center"><div style="width:140px">'+SG.pulasela+'</div><div style="width:140px">'+SG.gangorra+'</div></div>',
+    perg:'ESSAS BRINCADEIRAS SÃO PARA SER FEITAS…',fala:'Essas brincadeiras são para ser feitas em grupo ou sozinho? Dá para brincar de gangorra sozinha?',
+    exp:'Isso mesmo! Precisa de amigos: na gangorra, um sobe e o outro desce.',dicaErro:'Quase! Dá para brincar de gangorra sem ninguém do outro lado?',
+    ops:[{t:'EM GRUPO.',ok:true},{t:'SOZINHO.',ok:false}],resp:'EM GRUPO'}]);}
 
 /* ===== painel de apoio: silabário e alfabeto fônico ===== */
 const SIL_LETRAS=['B','C','D','F','G','H','J','K','L','M','N','P','Q','R','S','T','V','W','X','Y','Z'];
