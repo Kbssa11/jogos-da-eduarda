@@ -34,6 +34,15 @@
   .geo{background:#FB8C00;}
   .his{background:#AB47BC;}
   .men{background:#EF5350;}
+  .his2{background:#AD1457;}
+  .provas{width:100%;max-width:440px;background:#fff;border:3px dashed #B39DDB;border-radius:26px;padding:12px 14px 6px;margin:0 0 18px;}
+  .provas h2{margin:4px 0 8px;text-align:center;color:#5E35B1;font-size:1.4rem;}
+  .provas a.materia{margin:10px 0;padding:16px 14px;gap:12px;font-size:1.25rem;max-width:none;}
+  .provas .emo{flex-shrink:0;}
+  .data{display:inline-block;background:#fff;color:#4A3B69;border-radius:14px;padding:6px 10px;font-size:1rem;text-align:center;line-height:1.1;min-width:74px;flex-shrink:0;white-space:nowrap;box-shadow:0 2px 0 rgba(0,0,0,.15);}
+  .data b{display:block;font-size:1.3rem;}
+  .breve{display:flex;align-items:center;gap:14px;border-radius:22px;padding:14px 18px;margin:10px 0;background:#ECEFF1;color:#78909C;font-weight:bold;font-size:1.15rem;}
+  .breve small{display:block;font-weight:normal;font-size:.9rem;}
   .ing{background:#1565C0;}
   .pro{background:#6A1B9A;}
   .estrela{font-size:2.6rem;margin-top:26px;animation:brilha 2.4s ease-in-out infinite;}
@@ -54,14 +63,21 @@
   <a class="voltar-ini" href="index.html">⬅️ BIMESTRES</a>
   <h1>🎒 MEUS JOGOS</h1>
   <p class="sub">2º BIMESTRE • ESCOLHA UMA MATÉRIA</p>
+  <div class="provas">
+    <h2>📅 SEMANA DE PROVAS</h2>
+    <a class="materia pro" href="provaport2.html"><span class="data"><b>30/11</b>SEG</span><span class="emo" style="font-size:2.2rem">📝</span><span>PORTUGUÊS<br><small style="font-size:.9rem;font-weight:normal">TREINO DA PROVA • PÁGS. 9, 10, 11, 13 E 26</small></span></a>
+    <a class="materia his2" href="provahist2.html"><span class="data"><b>01/12</b>TER</span><span class="emo" style="font-size:2.2rem">🏛️</span><span>HISTÓRIA<br><small style="font-size:.9rem;font-weight:normal">TREINO DA PROVA • PÁGS. 4 A 13</small></span></a>
+    <div class="breve"><span class="data"><b>02/12</b>QUA</span><span style="font-size:2rem">🌍</span><span>GEOGRAFIA — EM BREVE<small>PÁGS. 4, 8, 9, 14, 18 E 19</small></span></div>
+    <div class="breve"><span class="data"><b>03/12</b>QUI</span><span style="font-size:2rem">🔢</span><span>MATEMÁTICA — EM BREVE<small>PÁGS. 7, 8, 16, 17, 18, 22, 23 E 24</small></span></div>
+    <a class="materia ing" href="ingles2.html"><span class="data"><b>03/12</b>QUI</span><span class="emo" style="font-size:2.2rem">🇺🇸</span><span>INGLÊS<br><small style="font-size:.9rem;font-weight:normal">TREINO DA PROVA • PÁGS. 65 A 79</small></span></a>
+    <div class="breve"><span class="data"><b>04/12</b>SEX</span><span style="font-size:2rem">🔬</span><span>CIÊNCIAS — EM BREVE<small>PÁGS. 4, 5, 7 E 8</small></span></div>
+  </div>
   <a class="materia mat" href="matematica2.html"><span class="emo">🔢</span> MATEMÁTICA<br><small style="font-size:1rem;font-weight:normal">CA PÁG. 2-11</small></a>
   <a class="materia por" href="portugues2.html"><span class="emo">📖</span> PORTUGUÊS<br><small style="font-size:1rem;font-weight:normal">CA PÁG. 2-17</small></a>
   <a class="materia cie" href="ciencias2.html"><span class="emo">🔬</span> CIÊNCIAS<br><small style="font-size:1rem;font-weight:normal">CA PÁG. 2-5</small></a>
   <a class="materia geo" href="geografia2.html"><span class="emo">🌍</span> GEOGRAFIA<br><small style="font-size:1rem;font-weight:normal">CA PÁG. 2-7</small></a>
   <a class="materia his" href="historia2.html"><span class="emo">🏛️</span> HISTÓRIA<br><small style="font-size:1rem;font-weight:normal">CA PÁG. 2-7 • 9</small></a>
   <a class="materia men" href="mente2.html"><span class="emo">💗</span> MINHA MENTE<br><small style="font-size:1rem;font-weight:normal">PASSO 17</small></a>
-  <a class="materia ing" href="ingles2.html"><span class="emo">🇺🇸</span> INGLÊS — TREINO DA PROVA<br><small style="font-size:1rem;font-weight:normal">AVALIAÇÃO 03/12 • PÁGS. 65-79</small></a>
-  <a class="materia pro" href="provaport2.html"><span class="emo">📝</span> PORTUGUÊS — TREINO DA PROVA<br><small style="font-size:1rem;font-weight:normal">AVALIAÇÃO BIMESTRAL • PÁGS. 9-13 E 26</small></a>
   <div class="estrela">⭐</div>
 <script>
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});}
