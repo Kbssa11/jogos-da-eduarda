@@ -468,6 +468,7 @@
   #figs-rod.g3{grid-template-columns:repeat(3,1fr);}
   #figs-rod.g3 .fig-op svg{max-height:90px;}
   .y5{background:#43A047;} .y6{background:#0288D1;} .y7{background:#F4511E;}
+  .y8{background:#8D6E63;} .y9{background:#00897B;} .y10{background:#7CB342;} .y11{background:#D81B60;}
   .y1{background:#FB8C00;} .y2{background:#26A69A;} .y3{background:#7E57C2;} .y4{background:#EC407A;}
   .itens{grid-template-columns:repeat(auto-fit,minmax(130px,1fr));}
   .item .emo svg{width:56px;height:56px;display:inline-block;}
@@ -492,6 +493,10 @@
   <button class="menu-btn y5" onclick="abrirJogo5()"><span class="emo">🪁</span><span><span class="pag">CA PÁG. 5</span>DE QUE SÃO FEITOS OS BRINQUEDOS?</span><span class="done" id="d5"></span></button>
   <button class="menu-btn y6" onclick="abrirJogo6()"><span class="emo">♻️</span><span><span class="pag">CA PÁG. 6</span>BRINQUEDOS DO PASSADO</span><span class="done" id="d6"></span></button>
   <button class="menu-btn y7" onclick="abrirJogo7()"><span class="emo">🛝</span><span><span class="pag">CA PÁG. 7</span>BRINCADEIRAS DE ONTEM E DE HOJE</span><span class="done" id="d7"></span></button>
+  <button class="menu-btn y8" onclick="abrirJogo8()"><span class="emo">👵</span><span><span class="pag">CA PÁG. 8</span>ENTREVISTA: BRINCADEIRAS DO PASSADO</span><span class="done" id="d8"></span></button>
+  <button class="menu-btn y9" onclick="abrirJogo9()"><span class="emo">🏟️</span><span><span class="pag">CA PÁG. 9</span>LUGARES PARA BRINCAR</span><span class="done" id="d9"></span></button>
+  <button class="menu-btn y10" onclick="abrirJogo10()"><span class="emo">🪁</span><span><span class="pag">CA PÁG. 10</span>BRINQUEDOS DE OUTROS POVOS</span><span class="done" id="d10"></span></button>
+  <button class="menu-btn y11" onclick="abrirJogo11()"><span class="emo">🐍</span><span><span class="pag">CA PÁG. 11</span>DA GA, A BRINCADEIRA DA JIBOIA</span><span class="done" id="d11"></span></button>
   </div>
 </div>
 
@@ -1004,6 +1009,80 @@ function abrirJogo7(){
     perg:'ESSAS BRINCADEIRAS SÃO PARA SER FEITAS…',fala:'Essas brincadeiras são para ser feitas em grupo ou sozinho? Dá para brincar de gangorra sozinha?',
     exp:'Isso mesmo! Precisa de amigos: na gangorra, um sobe e o outro desce.',dicaErro:'Quase! Dá para brincar de gangorra sem ninguém do outro lado?',
     ops:[{t:'EM GRUPO.',ok:true},{t:'SOZINHO.',ok:false}],resp:'EM GRUPO'}]);}
+
+/* ===== CA págs. 8 a 11 ===== */
+function cartazG(e,t){return '<div style="text-align:center"><div style="font-size:3.6rem;line-height:1.15">'+e+'</div>'+(t?'<div style="font-weight:bold;font-size:1.15rem;margin-top:4px">'+t+'</div>':'')+'</div>';}
+const FOTOS8=[{e:'👧📋',n:'ESCOLINHA (1940)'},{e:'👧🪆',n:'BONECA (1912)'},{e:'📦🛞',n:'CARRINHO DE CAIXA (1913)'},{e:'👦⭕',n:'AROS NA RUA (1922)'}];
+function abrirJogo8(){
+  abrirRodadas(8,'CA PÁG. 8 — Nº 5',[
+   {tit:'Nº5',tipo:'livre',n:1,semResumo:true,ilustra:cartazG('👵👴🎤','HORA DA ENTREVISTA!'),
+    perg:'CHAME UMA PESSOA <b>MAIS VELHA</b>, COM IDADE PARECIDA COM A DOS SEUS AVÓS.',
+    fala:'Hora da entrevista! Chame uma pessoa mais velha, com idade parecida com a dos seus avós, como o vovô, a vovó ou um tio-avô. Você vai mostrar fotos de brincadeiras do passado para ela.',
+    ops:[{e:'👵',n:'VOVÓ'},{e:'👴',n:'VOVÔ'},{e:'🧓',n:'OUTRA PESSOA'}],res:'ENTREVISTEI'},
+   {tit:'Nº5 A) e B)',tipo:'livre',n:4,min:1,
+    perg:'MOSTRE AS BRINCADEIRAS DO PASSADO E PERGUNTE:<br><b>DE QUAL VOCÊ SE LEMBRA DE TER BRINCADO?</b><br>TOQUE NAS QUE ELA (OU ELE) RESPONDER.',
+    fala:'Mostre as fotos e pergunte: de qual dessas brincadeiras você se lembra de ter brincado? Escolinha, boneca, carrinho feito de caixa e aros na rua. Toque nas que a pessoa responder. No livro, marque com um xis.',
+    ops:FOTOS8,res:'MARQUE X'},
+   {tit:'Nº5 C)',tipo:'livre',n:1,
+    perg:'PEÇA QUE A PESSOA CONTE <b>OUTRA BRINCADEIRA DO PASSADO</b> QUE ELA COSTUMAVA BRINCAR.',
+    fala:'Agora peça que a pessoa conte outra brincadeira do passado que ela costumava brincar. Toque nela. Depois, com a ajuda dela, desenhe a brincadeira no livro e escreva o nome.',
+    ops:[{e:'🪀',n:'PIÃO'},{e:'🔮',n:'BOLINHA DE GUDE'},{e:'🪢',n:'PULAR CORDA'},{e:'🪁',n:'PIPA'},{e:'1️⃣2️⃣3️⃣',n:'AMARELINHA'},{e:'🪶',n:'PETECA'},{e:'🙈',n:'ESCONDE-ESCONDE'},{e:'✏️',n:'OUTRA'}],
+    res:'DESENHE E ESCREVA O NOME'}]);}
+const QUADRA9='<svg viewBox="0 0 260 140" style="max-width:300px"><rect x="4" y="4" width="252" height="132" rx="10" fill="#90A4AE"/><path d="M4 40 L130 6 L256 40" fill="#607D8B"/><rect x="20" y="44" width="220" height="86" fill="#43A047" stroke="#fff" stroke-width="3"/><line x1="130" y1="44" x2="130" y2="130" stroke="#fff" stroke-width="3"/><circle cx="130" cy="87" r="18" fill="none" stroke="#fff" stroke-width="3"/><rect x="20" y="72" width="12" height="30" fill="none" stroke="#fff" stroke-width="3"/><rect x="228" y="72" width="12" height="30" fill="none" stroke="#fff" stroke-width="3"/><text x="130" y="30" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">TELHADO E PAREDES</text></svg>';
+function abrirJogo9(){
+  abrirRodadas(9,'CA PÁG. 9 — Nº 1 E 2',[
+   {tit:'Nº1 A)',tipo:'quadros',ilustra:QUADRA9,perg:'OTÁVIO E OS AMIGOS JOGAM FUTEBOL NESTA QUADRA, QUE TEM <b>TELHADO E PAREDES</b>.<br>ESSE ESPAÇO É…',
+    fala:'Otávio e os amigos gostam de jogar futebol nesta quadra. Ela tem telhado e paredes. Esse espaço é aberto ou fechado?',
+    exp:'Isso mesmo! A quadra coberta, com telhado e paredes, é um espaço fechado.',dicaErro:'Quase! Tem telhado em cima e paredes em volta. Não é ao ar livre.',
+    ops:[{t:'ABERTO.',ok:false},{t:'FECHADO.',ok:true}],res:'ESSE ESPAÇO É',resp:'FECHADO'},
+   {tit:'Nº1 B)',tipo:'marcar',perg:'EM QUAIS OUTROS ESPAÇOS OS MENINOS PODERIAM <b>JOGAR FUTEBOL</b>? TOQUE NOS <b>2</b>.',
+    fala:'Em quais outros espaços os meninos poderiam jogar futebol? Toque nos dois lugares certos.',
+    ops:[{e:'🌳',n:'NO PARQUE',ok:true},{e:'🛋️',n:'NA SALA DE CASA',ok:false},{e:'🏋️',n:'NA ACADEMIA',ok:false},{e:'🏟️',n:'NA QUADRA DO CONDOMÍNIO',ok:true}],
+    res:'ASSINALE X',resp:'NO PARQUE • NA QUADRA DO CONDOMÍNIO'},
+   {tit:'Nº2 A)',tipo:'livre',n:1,perg:'ONDE VOCÊ COSTUMA BRINCAR <b>DE ESCONDER</b>?<br>DEPOIS, DESENHE NO LIVRO. 🖍️',fala:'Onde você costuma brincar de esconder? Escolha e depois desenhe esse lugar no livro.',
+    ops:[{e:'🏠',n:'EM CASA'},{e:'🌳',n:'NO QUINTAL'},{e:'🛝',n:'NO PARQUINHO'},{e:'🏫',n:'NA ESCOLA'},{e:'👵',n:'NA CASA DA VOVÓ'}],res:'DESENHE'},
+   {tit:'Nº2 B)',tipo:'livre',n:1,perg:'ONDE VOCÊ COSTUMA BRINCAR <b>COM BRINQUEDO ELETRÔNICO</b> (VIDEOGAME, TABLET)?<br>DEPOIS, DESENHE NO LIVRO. 🖍️',
+    fala:'E onde você costuma brincar com brinquedo eletrônico, como videogame ou tablet? Escolha e depois desenhe no livro.',
+    ops:[{e:'🛋️',n:'NA SALA'},{e:'🛏️',n:'NO QUARTO'},{e:'🚗',n:'NO CARRO'},{e:'👵',n:'NA CASA DA VOVÓ'}],res:'DESENHE'}]);}
+function abrirJogo10(){
+  abrirRodadas(10,'CA PÁG. 10 — Nº 1 E 2',[
+   {tit:'Nº1',tipo:'livre',n:1,semResumo:true,ilustra:cartazG('🏹🌿🪶','OS INDÍGENAS CRIAM SEUS BRINQUEDOS'),
+    perg:'ITA CONTOU QUE OS <b>INDÍGENAS</b> CRIAM SEUS PRÓPRIOS BRINQUEDOS COM O QUE ACHAM NA NATUREZA: SEMENTES, PALHA, BARBANTE…',
+    fala:'Ita contou aos amigos que os indígenas costumam criar seus próprios brinquedos, usando coisas da natureza, como sementes, palha e barbante.',ops:[{e:'👍',n:'ENTENDI!'}]},
+   {tit:'Nº1',tipo:'marcar',perg:'TOQUE NOS <b>BRINQUEDOS INDÍGENAS</b>. SÃO <b>3</b>.<br>NO LIVRO, CIRCULE.',
+    fala:'Toque nos brinquedos indígenas. São três. Dica: eles são feitos com coisas da natureza.',
+    ops:[{e:'🌰',n:'PIÃO DE SEMENTE DE TUCUMÃ',ok:true},{e:'🧱',n:'BLOCOS DE MONTAR',ok:false},{e:'🧶',n:'CAMA DE GATO',ok:true},{e:'🌽',n:'PETECA DE SABUGO DE MILHO',ok:true},{e:'🚚',n:'CAMINHÃO DE PLÁSTICO',ok:false}],
+    res:'CIRCULE',resp:'PIÃO DE TUCUMÃ • CAMA DE GATO • PETECA DE SABUGO'},
+   {tit:'Nº2',tipo:'quadros',ilustra:cartazG('🪁🇨🇳','A PIPA'),perg:'A PIPA É UM BRINQUEDO MUITO ANTIGO. ELA VEIO DE QUAL PAÍS?',
+    fala:'A pipa é um brinquedo muito antigo. Ela tem origem em qual país?',exp:'Isso mesmo! A pipa é de origem chinesa, da China.',dicaErro:'Quase! A pipa veio da China.',
+    ops:[{t:'CHINA',ok:true},{t:'BRASIL',ok:false},{t:'ÁFRICA',ok:false}],res:'A PIPA VEIO DA',resp:'CHINA'},
+   {tit:'Nº2',tipo:'marcar',perg:'QUAIS <b>MATERIAIS</b> USAMOS PARA CONSTRUIR UMA PIPA? TOQUE NOS <b>4</b>.<br>NO LIVRO, CIRCULE.',
+    fala:'Quais materiais usamos para construir uma pipa? Toque nos quatro: o que vira o corpo da pipa, o que deixa ela firme, o que segura ela no céu, e o que cola tudo.',
+    ops:[{e:'🍶',n:'GARRAFA',ok:false},{e:'🥢',n:'VARETA',ok:true},{e:'🧵',n:'LINHA',ok:true},{e:'📄',n:'PAPEL',ok:true},{e:'🔮',n:'BOLINHAS DE GUDE',ok:false},{e:'🩹',n:'FITA ADESIVA',ok:true}],
+    res:'CIRCULE',resp:'VARETA • LINHA • PAPEL • FITA ADESIVA'}]);}
+const DAGA='<svg viewBox="0 0 280 170" style="max-width:320px"><rect x="70" y="40" width="140" height="90" fill="#FFF8E1" stroke="#E65100" stroke-width="5" stroke-dasharray="10 6"/><text x="140" y="34" text-anchor="middle" font-size="13" font-weight="bold" fill="#E65100">CASA DA COBRA</text>'+
+ '<circle cx="140" cy="72" r="11" fill="#FFCC99" stroke="#333" stroke-width="2"/><path d="M140 83 L140 108 M140 90 L126 100 M140 90 L154 100 M140 108 L132 122 M140 108 L148 122" stroke="#43A047" stroke-width="5" stroke-linecap="round"/><text x="140" y="60" text-anchor="middle" font-size="16">🐍</text>'+
+ [[40,60],[40,120],[240,60],[240,120],[140,160],[100,150]].map(p=>'<circle cx="'+p[0]+'" cy="'+(p[1]-14)+'" r="8" fill="#FFCC99" stroke="#333" stroke-width="2"/><path d="M'+p[0]+' '+(p[1]-6)+' L'+p[0]+' '+(p[1]+10)+' M'+(p[0]-9)+' '+p[1]+' L'+(p[0]+9)+' '+p[1]+'" stroke="#1E88E5" stroke-width="4" stroke-linecap="round"/>').join('')+'</svg>';
+function abrirJogo11(){
+  abrirRodadas(11,'CA PÁG. 11 — Nº 3',[
+   {tit:'Nº3',tipo:'quadros',ilustra:cartazG('🐍🌍','DA GA'),perg:'OTÁVIO APRENDEU UMA BRINCADEIRA AFRICANA CHAMADA <b>DA GA</b>. O QUE QUER DIZER DA GA?',
+    fala:'Otávio aprendeu uma brincadeira muito legal, de origem africana, chamada Da Ga. O que quer dizer Da Ga?',exp:'Isso mesmo! Da Ga quer dizer jiboia, que é uma cobra.',dicaErro:'Quase! É o nome de uma cobra.',
+    ops:[{t:'JIBOIA',ok:true},{t:'BOLA',ok:false},{t:'CASA',ok:false}],res:'DA GA QUER DIZER',resp:'JIBOIA (DE ORIGEM AFRICANA)'},
+   {tit:'REGRA A',tipo:'quadros',ilustra:DAGA,perg:'REGRA A: QUE FIGURA RISCAMOS NO CHÃO PARA SER A <b>CASA DA COBRA</b>?',
+    fala:'Regra A: risque no chão uma figura que será a casa da cobra. Que figura é?',exp:'Isso mesmo! Um quadrado ou um retângulo.',dicaErro:'Quase! Uma figura com quatro lados.',
+    ops:[{t:'UM QUADRADO OU UM RETÂNGULO',ok:true},{t:'UM CÍRCULO',ok:false},{t:'UM TRIÂNGULO',ok:false}],res:'',resp:'QUADRADO OU RETÂNGULO = CASA DA COBRA'},
+   {tit:'REGRA A',tipo:'quadros',ilustra:DAGA,perg:'QUEM FICA <b>DENTRO</b> DA CASA DA COBRA?',fala:'Escolhemos um jogador para ser a cobra. Onde ele fica?',
+    exp:'Isso mesmo! A cobra fica dentro da figura.',dicaErro:'Quase! Olhe o desenho: quem está dentro?',
+    ops:[{t:'A COBRA (UM JOGADOR)',ok:true},{t:'TODOS OS JOGADORES',ok:false}],semResumo:true},
+   {tit:'REGRA B',tipo:'quadros',ilustra:DAGA,perg:'REGRA B: ONDE FICAM <b>OS OUTROS JOGADORES</b>?',fala:'Regra B: onde ficam os outros jogadores?',
+    exp:'Isso mesmo! Perto da linha, do lado de fora.',dicaErro:'Quase! Eles ficam do lado de fora, pertinho da linha.',
+    ops:[{t:'PERTO DA LINHA, DO LADO DE FORA',ok:true},{t:'DENTRO DA CASA',ok:false},{t:'BEM LONGE, EM CASA',ok:false}],res:'',resp:'OS OUTROS FICAM PERTO DA LINHA'},
+   {tit:'REGRA C',tipo:'quadros',ilustra:cartazG('🐍✋👦'),perg:'REGRA C: QUANDO A COBRA <b>TOCA</b> EM UM JOGADOR, O QUE ACONTECE?',
+    fala:'Regra C: a cobra tenta tocar nos jogadores. Quando ela toca em alguém, o que acontece?',exp:'Isso mesmo! Ele entra na casa e vira parte da cobra. De mãos dadas, eles tentam pegar os outros!',dicaErro:'Quase! A cobra vai crescendo...',
+    ops:[{t:'ELE VAI EMBORA PARA CASA',ok:false},{t:'ELE SE JUNTA À COBRA, DE MÃOS DADAS',ok:true}],semResumo:true},
+   {tit:'DESENHE',tipo:'livre',n:1,semResumo:true,ilustra:DAGA,perg:'AGORA FAÇA <b>UM DESENHO</b> NO LIVRO COM AS REGRAS A E B:<br>A CASA DA COBRA, A COBRA DENTRO E OS AMIGOS PERTO DA LINHA. 🖍️',
+    fala:'Agora faça um único desenho no livro mostrando as regras A e B: o quadrado da casa da cobra, a cobra lá dentro e os amigos perto da linha. Pode copiar este desenho!',
+    ops:[{e:'🖍️',n:'VOU DESENHAR!'}]}]);}
 
 /* ===== painel de apoio: silabário e alfabeto fônico ===== */
 const SIL_LETRAS=['B','C','D','F','G','H','J','K','L','M','N','P','Q','R','S','T','V','W','X','Y','Z'];
