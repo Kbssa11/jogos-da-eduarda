@@ -1,4 +1,4 @@
-const CACHE='jogos-v66';
+const CACHE='jogos-v67';
 const ARQS=['./','./index.html','./bim1.html','./bim2.html','./portugues2.html','./matematica2.html','./geografia2.html','./historia2.html','./ciencias2.html','./mente2.html','./ingles2.html','./provaport2.html','./provahist2.html','./provageo2.html','./provamat2.html','./provacie2.html','./leitura.html','./matematica.html','./portugues.html','./ciencias.html','./geografia.html','./mente.html','./historia.html','./manifest.json','./icon-192.png','./icon-512.png','./apple-touch-icon.png'];
 self.addEventListener('install',e=>{
   e.waitUntil(caches.open(CACHE).then(c=>Promise.all(
