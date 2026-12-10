@@ -493,6 +493,7 @@
   <button class="menu-btn y3" onclick="abrirJogo11()"><span class="emo">🏡</span><span><span class="pag">CA PÁG. 6</span>DO QUE EU BRINCO EM CASA</span><span class="done" id="d11"></span></button>
   <button class="menu-btn y2" onclick="abrirJogo12()"><span class="emo">🏫</span><span><span class="pag">CA PÁG. 7</span>OS ESPAÇOS DA ESCOLA</span><span class="done" id="d12"></span></button>
   <button class="menu-btn y4" onclick="abrirJogo13()"><span class="emo">🤫</span><span><span class="pag">CA PÁG. 7</span>ONDE EU BRINCARIA?</span><span class="done" id="d13"></span></button>
+  <button class="menu-btn y1" onclick="abrirJogo14()"><span class="emo">🪢</span><span><span class="pag">CA PÁG. 8</span>CABO DE GUERRA</span><span class="done" id="d14"></span></button>
   <button class="menu-btn y4" onclick="abrirJogo9()"><span class="emo">🎤</span><span><span class="pag">CA PÁG. 9</span>ENTREVISTA COM O PAPAI</span><span class="done" id="d9"></span></button>
   </div>
 </div>
@@ -685,7 +686,7 @@ function respUnica(el,o,cls){
   }else{
     el.classList.add('errada');
     const cx=el.querySelector('.cx');if(cx)cx.textContent='✖';
-    tocarSom(false);fbRod('tente','TENTE DE NOVO 😊');falar('Quase! Pense de novo.');
+    tocarSom(false);fbRod('tente','TENTE DE NOVO 😊');falar(JG.rodadas[rI].dicaErro||'Quase! Pense de novo.');
     setTimeout(()=>{el.classList.remove('errada');const c=el.querySelector('.cx');if(c)c.textContent='';},900);}}
 function clicaItem(el,o){
   const r=JG.rodadas[rI],m=MAR[rI];
@@ -1067,6 +1068,27 @@ function abrirJogo13(){
     perg:'QUAL ESPAÇO DA ESCOLA VOCÊ ESCOLHERIA PARA BRINCAR DE <b>'+b[1]+'</b>?',
     fala:b[3]+' Qual espaço da escola você escolheria para brincar de '+b[1].toLowerCase()+'?',
     ops:esp,res:'DE '+b[1]})));}
+
+/* ===== CA pág. 8 nº3: cabo de guerra ===== */
+const CABO8='<svg viewBox="0 0 300 120" style="max-width:320px"><path d="M30 70 Q150 82 270 70" stroke="#8D6E63" stroke-width="7" fill="none"/><line x1="150" y1="60" x2="150" y2="100" stroke="#E53935" stroke-width="4" stroke-dasharray="6 4"/>'+
+ [[40,'#1E88E5'],[80,'#1E88E5'],[220,'#E53935'],[260,'#E53935']].map(p=>'<circle cx="'+p[0]+'" cy="30" r="11" fill="#FFCC99" stroke="#333" stroke-width="2"/><path d="M'+p[0]+' 41 L'+p[0]+' 74 M'+p[0]+' 50 L'+(p[0]<150?p[0]+18:p[0]-18)+' 68 M'+p[0]+' 74 L'+(p[0]<150?p[0]-14:p[0]+14)+' 104 M'+p[0]+' 74 L'+p[0]+' 104" stroke="'+p[1]+'" stroke-width="6" stroke-linecap="round" fill="none"/>').join('')+
+ '<text x="70" y="116" text-anchor="middle" font-size="12" font-weight="bold" fill="#1565C0">GRUPO 1 ⬅</text><text x="240" y="116" text-anchor="middle" font-size="12" font-weight="bold" fill="#C62828">➡ GRUPO 2</text></svg>';
+function abrirJogo14(){
+  abrirRodadas(14,'CA PÁG. 8 — Nº 3',[
+   {tit:'Nº3 A)',tipo:'quadros',ilustra:CABO8,perg:'O <b>CABO DE GUERRA</b> É UMA BRINCADEIRA INDÍGENA ANTIGA. QUAL É O <b>MATERIAL</b> NECESSÁRIO PARA BRINCAR?',
+    fala:'A turma da Ita brinca de cabo de guerra na escola. É uma brincadeira indígena antiga. Qual é o material necessário para brincar?',
+    exp:'Isso mesmo! Só precisa de uma corda.',dicaErro:'Quase! Olhe o que as crianças estão puxando.',
+    ops:[{t:'UMA BOLA',ok:false},{t:'UMA CORDA',ok:true},{t:'UM BAMBOLÊ',ok:false}],res:'',resp:'CORDA'},
+   {tit:'Nº3 B)',tipo:'livre',n:1,ilustra:CABO8,perg:'SÓ OLHANDO A IMAGEM, É POSSÍVEL <b>IMAGINAR AS REGRAS</b>?',
+    fala:'Só olhando a imagem, é possível imaginar as regras do cabo de guerra? O que você acha?',ops:[{e:'👍',n:'SIM'},{e:'👎',n:'NÃO'}],res:''},
+   {tit:'Nº3 C)',tipo:'quadros',ilustra:CABO8,perg:'QUAL É A <b>PRINCIPAL REGRA</b> DESSA BRINCADEIRA?',
+    fala:'Qual é a principal regra do cabo de guerra?',exp:'Isso mesmo! As crianças se dividem em dois grupos e cada grupo puxa a corda para o seu lado. Ganha quem puxar o outro grupo até a linha do meio.',
+    dicaErro:'Quase! Olhe o desenho: são dois grupos, um de cada lado.',
+    ops:[{t:'A CORDA É AMARRADA EM UMA ÁRVORE PARA AS CRIANÇAS PUXAREM',ok:false},{t:'AS CRIANÇAS SÃO DIVIDIDAS EM DOIS GRUPOS E CADA UM PUXA A CORDA PARA UM LADO',ok:true}],
+    res:'',resp:'DOIS GRUPOS, CADA UM PUXA PARA UM LADO'},
+   {tit:'Nº3 D)',tipo:'livre',n:1,perg:'VOCÊ JÁ BRINCOU DE <b>CABO DE GUERRA</b> NA ESCOLA?',fala:'Você já brincou de cabo de guerra na escola?',ops:[{e:'👍',n:'SIM'},{e:'👎',n:'NÃO'}],res:''},
+   {tit:'Nº3 E)',tipo:'livre',n:1,perg:'ESSA BRINCADEIRA É <b>PARECIDA</b> COM ALGUMA OUTRA QUE VOCÊ CONHECE?',
+    fala:'O cabo de guerra é parecido com alguma outra brincadeira que você conhece? Pense: uma brincadeira com corda, ou em que dois times disputam.',ops:[{e:'👍',n:'SIM'},{e:'👎',n:'NÃO'}],res:''}]);}
 
 /* ===== painel de apoio: silabário e alfabeto fônico ===== */
 const SIL_LETRAS=['B','C','D','F','G','H','J','K','L','M','N','P','Q','R','S','T','V','W','X','Y','Z'];

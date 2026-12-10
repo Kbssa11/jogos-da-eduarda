@@ -435,6 +435,10 @@
   @media (prefers-reduced-motion: reduce){
     .conf,.girando,.opcao.certa,.letra.achou,.quadr.cheio,.palavra-card.certa{animation:none;}
   }
+  .lt6{width:34px;height:44px;display:inline-flex;align-items:center;justify-content:center;font-size:1.7rem;font-weight:bold;border:3px dashed #FB8C00;border-radius:10px;background:#FFF3E0;}
+  .lt6.ok6{border-style:solid;border-color:#43A047;background:#C8E6C9;color:#1B5E20;}
+  .lt6.ag6{box-shadow:0 0 0 4px #FFCA28;}
+  .bt6{width:64px!important;min-width:0!important;justify-content:center;font-size:1.8rem!important;padding:10px 0!important;}
 </style>
 <style>
   h1{color:#6A1B9A !important;}
@@ -491,6 +495,9 @@
   <button class="menu-btn y2" onclick="abrirJogo7()"><span class="emo">🔍</span><span><span class="pag">CA PÁG. 4</span>OBSERVE À SUA VOLTA</span><span class="done" id="d7"></span></button>
   <button class="menu-btn y1" onclick="abrirJogo8()"><span class="emo">♻️</span><span><span class="pag">CA PÁG. 5</span>A RECICLAGEM NA ESCOLA</span><span class="done" id="d8"></span></button>
   <button class="menu-btn y4" onclick="abrirJogo9()"><span class="emo">🗑️</span><span><span class="pag">CA PÁG. 5</span>O QUE MAIS PODE SER RECICLADO?</span><span class="done" id="d9"></span></button>
+  <button class="menu-btn y3" onclick="abrirJogo10()"><span class="emo">🍌</span><span><span class="pag">CA PÁG. 6</span>O LIXO ORGÂNICO</span><span class="done" id="d10"></span></button>
+  <button class="menu-btn y2" onclick="abrirJogo11()"><span class="emo">🔋</span><span><span class="pag">CA PÁG. 6</span>CRUZADINHA DOS NÃO RECICLÁVEIS</span><span class="done" id="d11"></span></button>
+  <button class="menu-btn y1" onclick="abrirJogo14()"><span class="emo">🚛</span><span><span class="pag">CA PÁG. 6</span>PARA ONDE VAI O LIXO?</span><span class="done" id="d14"></span></button>
   </div>
 </div>
 
@@ -616,6 +623,8 @@ function montarRod(){
   textoFala=r.fala;
   if(r.ilustra){const f=areaOn('figs-rod');
     f.innerHTML='<div class="fig-op" style="cursor:default;box-shadow:none;filter:none">'+r.ilustra+'</div>';}
+  document.getElementById('quadros-rod').style.cssText='';
+  if(r.custom){r.custom(r);return;}
   if(r.tipo==='figs'){
     const f=areaOn('figs-rod');
     r.figs.forEach(o=>{
@@ -682,7 +691,7 @@ function respUnica(el,o,cls){
   }else{
     el.classList.add('errada');
     const cx=el.querySelector('.cx');if(cx)cx.textContent='✖';
-    tocarSom(false);fbRod('tente','TENTE DE NOVO 😊');falar('Quase! Pense de novo.');
+    tocarSom(false);fbRod('tente','TENTE DE NOVO 😊');falar(JG.rodadas[rI].dicaErro||'Quase! Pense de novo.');
     setTimeout(()=>{el.classList.remove('errada');const c=el.querySelector('.cx');if(c)c.textContent='';},900);}}
 function clicaItem(el,o){
   const r=JG.rodadas[rI],m=MAR[rI];
@@ -937,6 +946,63 @@ function abrirJogo9(){document.getElementById('figs-rod').classList.remove('lix'
     perg:(k===0?'🗑️ ESCREVA O NOME DE <b>DOIS OUTROS MATERIAIS</b> QUE PODEM SER RECICLADOS.<br>':'')+'ESCOLHA <b>2 OBJETOS</b> FEITOS DE <b>'+r[1].toUpperCase()+'</b>.',
     fala:(k===0?'Escreva o nome de dois outros materiais que podem ser reciclados. ':'')+'Escolha dois objetos feitos de '+r[1]+'.',
     ops:r[2],res:'ESCREVA'})));}
+
+/* ===== CA pág. 6: lixo orgânico, cruzadinha dos não recicláveis, aterro ===== */
+const PREGO6='<svg viewBox="0 0 60 60" style="width:1em;height:1em;vertical-align:middle"><rect x="10" y="8" width="26" height="7" rx="2" fill="#78909C"/><path d="M20 15 L26 15 L23 54Z" fill="#90A4AE" stroke="#546E7A" stroke-width="2"/></svg>';
+const CRUZ6=[{w:'PREGO',e:PREGO6,r:0,c:1,d:'h'},{w:'ESPELHO',e:'🪞',r:0,c:3,d:'v'},{w:'CLIPE',e:'📎',r:2,c:8,d:'h'},{w:'ESPONJA',e:'🧽',r:3,c:3,d:'h'},{w:'LÂMPADA',e:'💡',r:2,c:9,d:'v'},{w:'PILHA',e:'🔋',r:5,c:0,d:'h'}];
+const DICA6={P:[0,0],E:[0,2]};
+function gradeCruz6(ate){const G={};
+  CRUZ6.forEach((x,k)=>{[...x.w].forEach((ch,i)=>{const r=x.d==='h'?x.r:x.r+i,c=x.d==='h'?x.c+i:x.c,key=r+','+c;
+    if(!G[key])G[key]={ch:ch,show:false};if(k<ate)G[key].show=true;});});
+  /* letras que o livro já dá */
+  ['0,1','0,3','2,8','2,9','3,3','5,0','5,3'].forEach(k=>{if(G[k])G[k].show=true;});
+  let h='<table style="border-collapse:collapse;margin:0 auto">';
+  for(let r=0;r<9;r++){h+='<tr>';for(let c=0;c<13;c++){const g=G[r+','+c];
+    h+=g?'<td style="width:30px;height:30px;border:2px solid #333;background:#fff;text-align:center;font-weight:bold;font-size:18px">'+(g.show?g.ch:'')+'</td>':'<td style="width:30px;height:30px"></td>';}h+='</tr>';}
+  return h+'</table>';}
+function montaLetras6(r){
+  const f=areaOn('figs-rod'),q=areaOn('quadros-rod');let pos=0;const w=r.pal;
+  const caixas=()=>[...w].map((ch,i)=>'<span class="lt6'+(i<pos?' ok6':'')+(i===pos?' ag6':'')+'">'+(i<pos?ch:'')+'</span>').join('');
+  const desenha=()=>{f.innerHTML='<div class="fig-op" style="cursor:default;box-shadow:none;filter:none"><div style="text-align:center"><div style="font-size:3.4rem;line-height:1.1">'+r.e+'</div><div style="display:flex;gap:5px;justify-content:center;margin-top:8px;flex-wrap:wrap">'+caixas()+'</div></div></div>';};
+  desenha();
+  q.style.cssText='display:flex;flex-direction:row;flex-wrap:wrap;gap:8px;justify-content:center';
+  embaralhar([...w].map((ch,i)=>({ch:ch,i:i}))).forEach(o=>{const b=document.createElement('button');b.className='op-quadro bt6';b.textContent=o.ch;b.style.cssText='width:62px;min-width:0;flex:0 0 62px;justify-content:center;font-size:1.8rem;padding:10px 0;margin:0';
+    b.onclick=()=>{if(b.disabled||pos>=w.length)return;
+      if(o.ch===w[pos]){b.disabled=true;b.style.opacity='.35';pos++;tocarSom(true);falar(o.ch==='Â'?'a':o.ch.toLowerCase());desenha();
+        if(pos===w.length){fbRod('certo',elogio());falar(r.exp);MAR[rI]=[w];liberaProx();}}
+      else{b.classList.add('errada');tocarSom(false);fbRod('tente','TENTE DE NOVO 😊');falar('Quase! Fale a palavra '+w.toLowerCase()+' bem devagar. Qual é o próximo som?');setTimeout(()=>b.classList.remove('errada'),700);}};
+    q.appendChild(b);});
+  r.auto=async()=>{const bs=[...q.querySelectorAll('.bt6')];const wr=bs.find(b=>b.textContent!==w[0]);if(wr){wr.click();if(document.getElementById('prox-rod').classList.contains('mostrar'))return true;}
+    for(let i=0;i<w.length;i++){bs.find(b=>!b.disabled&&b.textContent===w[i]).click();}return false;};
+  falar(r.fala);}
+function abrirJogo10(){
+  abrirRodadas(10,'CA PÁG. 6 — Nº 3',[
+   {tit:'Nº3',tipo:'marcar',ilustra:'<div style="text-align:center"><span style="display:inline-block;background:#8D6E63;color:#fff;border-radius:14px;padding:10px 18px;font-weight:bold;font-size:1.3rem">🗑️ ORGÂNICO</span></div>',
+    perg:'O QUE DEVE SER JOGADO NO LIXO <b>ORGÂNICO</b>? TOQUE NOS <b>3</b>.<br>NO LIVRO, ESCREVA <b>DOIS</b> DELES.',
+    fala:'O lixo orgânico é para restos de comida, aquilo que vem da natureza e apodrece. O que deve ser jogado nele? Toque nos três. No livro, escreva o nome de dois.',
+    ops:[{e:'🍌',n:'CASCA DE BANANA',ok:true},{e:'🍶',n:'GARRAFA PLÁSTICA',ok:false},{e:'🥚',n:'CASCA DE OVO',ok:true},{e:'🥫',n:'LATA',ok:false},{e:'🍎',n:'RESTO DE FRUTA',ok:true},{e:'📰',n:'JORNAL',ok:false}],
+    res:'ESCREVA 2',resp:'CASCA DE BANANA • CASCA DE OVO • RESTO DE FRUTA'}]);}
+function abrirJogo11(){
+  const rod=[{tit:'Nº4',tipo:'livre',n:1,semResumo:true,ilustra:gradeCruz6(0),
+    perg:'ALGUNS MATERIAIS <b>NÃO PODEM SER RECICLADOS</b>. VAMOS COMPLETAR A CRUZADINHA COM O NOME DELES!',
+    fala:'Alguns materiais não podem ser reciclados. Vamos descobrir o nome de cada um e completar a cruzadinha.',ops:[{e:'✏️',n:'VAMOS!'}]}];
+  CRUZ6.forEach((x,k)=>rod.push({tit:'Nº4 • PALAVRA '+(k+1)+' DE 6',custom:montaLetras6,e:x.e,pal:x.w,
+    perg:'QUE OBJETO É ESTE? TOQUE NAS LETRAS <b>NA ORDEM</b> PARA ESCREVER O NOME.',
+    fala:'Que objeto é este? É '+(x.w==='LÂMPADA'?'a lâmpada':x.w==='ESPONJA'?'a esponja':x.w==='PILHA'?'a pilha':'o '+x.w.toLowerCase())+'. Toque nas letras na ordem certa.',
+    exp:'Muito bem! '+x.w.toLowerCase()+' não pode ser reciclado.',res:'',resp:x.w}));
+  rod.push({tit:'Nº4 PRONTA!',tipo:'livre',n:1,semResumo:true,ilustra:gradeCruz6(6),perg:'🎉 A CRUZADINHA ESTÁ PRONTA! AGORA <b>COPIE NO LIVRO</b>.',
+    fala:'Parabéns! A cruzadinha está pronta. Agora copie as palavras no livro.',ops:[{e:'✏️',n:'VOU COPIAR!'}]});
+  abrirRodadas(11,'CA PÁG. 6 — Nº 4 (CRUZADINHA)',rod);}
+function abrirJogo14(){
+  abrirRodadas(14,'CA PÁG. 6 — Nº 5 E 6',[
+   {tit:'Nº5',tipo:'quadros',ilustra:'<div style="text-align:center;font-size:3.2rem">🚛🗑️ ➜ ❓</div>',perg:'PARA ONDE VAI O LIXO QUE <b>NÃO PODE SER RECICLADO</b> NEM REAPROVEITADO?',
+    fala:'Para onde vai tudo o que jogamos fora e que não pode ser reciclado nem reaproveitado? Para o lugar certo, preparado para isso.',
+    exp:'Isso mesmo! Vai para o aterro sanitário, um lugar preparado para não poluir a terra e a água. O lixão é errado, porque polui.',dicaErro:'Quase! O lixão polui. O lugar certo é preparado e protegido.',
+    ops:[{t:'LIXÃO',ok:false},{t:'ATERRO SANITÁRIO',ok:true}],res:'ASSINALE',resp:'ATERRO SANITÁRIO'},
+   {tit:'Nº6',tipo:'marcar',perg:'ALÉM DAS CASAS, DE ONDE MAIS VEM O LIXO DOS ATERROS? TOQUE NOS <b>3</b>.',
+    fala:'Além das casas onde as pessoas moram, de onde mais vem o lixo colocado nos aterros sanitários? Toque nos três lugares onde as pessoas jogam lixo.',
+    ops:[{e:'🏬',n:'LOJAS',ok:true},{e:'🍽️',n:'RESTAURANTES',ok:true},{e:'🏫',n:'ESCOLAS',ok:true},{e:'🌳',n:'FLORESTAS',ok:false}],
+    res:'ASSINALE',resp:'LOJAS • RESTAURANTES • ESCOLAS'}]);}
 
 /* ===== painel de apoio: silabário e alfabeto fônico ===== */
 const SIL_LETRAS=['B','C','D','F','G','H','J','K','L','M','N','P','Q','R','S','T','V','W','X','Y','Z'];
